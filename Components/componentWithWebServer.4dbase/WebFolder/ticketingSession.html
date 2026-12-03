@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ticketing — 4D Quotas Demo</title>
+<title>チケット販売 — 4D クォータデモ</title>
 <style>
   :root{
     --bg:#eef4f1;
@@ -35,16 +35,6 @@
     max-width:1800px;
     margin:0;
   }
-  .language-picker{
-    display:flex;
-    justify-content:flex-end;
-    align-items:center;
-    gap:8px;
-    margin-bottom:12px;
-    color:var(--muted);
-    font-size:14px;
-  }
-  .language-picker select{font:inherit;}
   header h1{
     display:flex;
     align-items:center;
@@ -503,16 +493,9 @@
 
 
 <header>
-  <label class="language-picker" for="languageSelect">
-    <span>Language</span>
-    <select id="languageSelect" aria-label="Language">
-      <option value="en">English</option>
-      <option value="ja">日本語</option>
-    </select>
-  </label>
   <h1>
     <img class="title-avatar" src="./images/mary-avatar.svg" alt="" aria-hidden="true">
-    <span class="title-text">Welcome Mary!</span>
+    <span class="title-text">ようこそ、Maryさん!</span>
   </h1>
 </header>
 
@@ -520,16 +503,16 @@
   <div class="main-content">
   <section class="send-request-section" id="visitor">
     <div>
-    <p class="chapter">1 · Check seats availability</p>
+    <p class="chapter">1 · 空席状況の確認</p>
     </div>
     <div class="row">
-      <label>One submission every <input style="text-align:center;" class="inputData" type="number" id="visitorBurstDelay" value="1" min="1" step="1"> seconds</label>
-      <label>Number of submissions <input style="text-align:center;" class="inputData" type="number" id="visitorBurstCount" value="60" min="1" step="1"></label>
+      <label>送信間隔: <input style="text-align:center;" class="inputData" type="number" id="visitorBurstDelay" value="1" min="1" step="1"> 秒ごとに1回</label>
+      <label>送信回数 <input style="text-align:center;" class="inputData" type="number" id="visitorBurstCount" value="60" min="1" step="1"></label>
     </div>
     <div class="row">
       <div class="footer-actions">
-        <button id="btnVisitorBurstStart" type="button">Start burst</button>
-        <button id="btnVisitorBurstStop" class="secondary" type="button" disabled>Stop</button>
+        <button id="btnVisitorBurstStart" type="button">バースト開始</button>
+        <button id="btnVisitorBurstStop" class="secondary" type="button" disabled>停止</button>
       </div>
       <p class="hint" id="visitorBurstProgress" role="status"></p>
     </div>
@@ -538,22 +521,21 @@
   </div>
 
   <section class="results-section">
-     <h2>Live technical log</h2>
+     <h2>リアルタイム技術ログ</h2>
     <div id="stats" class="stats">
-      <label>Requests sent:</label><span id="statTotal" class="count">0</span>
-      <label>Accepted (2xx):</label><span id="statOk" class="countOK">0</span>
-      <label>Rejected (429):</label><span id="stat429" class="countKO">0</span>
+      <label>送信リクエスト数:</label><span id="statTotal" class="count">0</span>
+      <label>受理 (2xx):</label><span id="statOk" class="countOK">0</span>
+      <label>拒否 (429):</label><span id="stat429" class="countKO">0</span>
     </div>
     <div class="row footer-actions">
-      <button id="btnClearLog" class="secondary">Clear log and counters</button>
+      <button id="btnClearLog" class="secondary">ログとカウンターをクリア</button>
     </div>
     <br>
-    <div id="log" role="log" aria-label="Request results"></div>
+    <div id="log" role="log" aria-label="リクエスト結果"></div>
   </section>
 
 </main>
 
-<script src="./i18n.js"></script>
 <script src="./testQuotasTicketing.js"></script>
 </body>
 </html>

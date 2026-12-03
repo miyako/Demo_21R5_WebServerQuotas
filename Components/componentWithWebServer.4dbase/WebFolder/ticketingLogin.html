@@ -1,16 +1,14 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ticketing demo login</title>
+  <title>チケット販売デモ ログイン</title>
   <style>
     body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fafaf8;color:#2b2b28;font:16px/1.5 -apple-system,Segoe UI,Helvetica,Arial,sans-serif}
     main{width:min(420px,calc(100% - 40px));padding:32px;background:#fff;border:1px solid #e2e0da;border-radius:8px}
     h1{margin:0 0 8px;font-size:26px}
     p{margin:0 0 20px;color:#767268}
-    .language-picker{display:flex;justify-content:flex-end;align-items:center;gap:8px;margin-bottom:16px;font-size:14px}
-    .language-picker select{font:inherit}
     form{display:grid;gap:14px}
     label{display:grid;gap:5px;font-size:14px;font-weight:600}
     input{width:100%;padding:9px 10px;border:1px solid #e2e0da;border-radius:5px;font:inherit}
@@ -21,26 +19,18 @@
 </head>
 <body>
   <main>
-    <label class="language-picker" for="languageSelect">
-      <span>Language</span>
-      <select id="languageSelect" aria-label="Language">
-        <option value="en">English</option>
-        <option value="ja">日本語</option>
-      </select>
-    </label>
-    <h1>Ticketing demo</h1>
-    <p>Start a signed-in visitor session to try the per-session request quota.</p>
+    <h1>チケット販売デモ</h1>
+    <p>ログイン済み訪問者のセッションを開始して、セッションごとのリクエストクォータを試します。</p>
     <form id="loginForm">
-      <label for="identifier">Identifier</label>
+      <label for="identifier">ID</label>
       <input id="identifier" name="identifier" type="text" autocomplete="username" value="mary@4d.com" required>
-      <label for="password">Password</label>
+      <label for="password">パスワード</label>
       <input id="password" name="password" type="password" autocomplete="current-password" value="a" required>
-      <button id="loginButton" type="submit">Log in</button>
+      <button id="loginButton" type="submit">ログイン</button>
     </form>
-    <p>These credentials are for demo purposes only. They are not verified or sent to the server.</p>
+    <p>この認証情報はデモ用です。検証もサーバーへの送信も行われません。</p>
     <p id="loginStatus" role="status" aria-live="polite"></p>
   </main>
-  <script src="./i18n.js"></script>
   <script>
     const loginForm = document.getElementById('loginForm');
     const loginButton = document.getElementById('loginButton');
@@ -52,7 +42,7 @@
       loginStatus.textContent = '';
 
       try {
-        const response = await fetch('/runDemo?authenticate=true', {
+        const response = await fetch('http://127.0.0.1/runDemo?authenticate=true', {
           method: 'POST',
           credentials: 'include',
         });
@@ -60,7 +50,7 @@
         window.location.assign('./ticketingSession.html');
       } catch (error) {
         loginButton.disabled = false;
-        loginStatus.textContent = window.demoText('Unable to start the session: {message}', { message: error.message });
+        loginStatus.textContent = `セッションを開始できません: ${error.message}`;
       }
     });
   </script>
