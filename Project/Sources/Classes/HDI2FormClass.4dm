@@ -72,7 +72,9 @@ Function applyQuota($quotaName : Text; $quotaValue : Integer)
 	
 	var $webServerQuotas:=WEB Server:C1674().quotas
 	
-	//TRACE
+	If (Caps lock down:C547)
+		TRACE:C157
+	End if 
 	
 	$webServerQuotas[$quotaName]:=$quotaValue
 	
